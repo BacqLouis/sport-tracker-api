@@ -6,6 +6,7 @@ import com.basespringboot.entity.User;
 import com.basespringboot.repository.UserRepository;
 import com.basespringboot.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -14,12 +15,11 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UserResponse create(UserRequest request) {
         User user = new User();
-        user.setFirstName(request.firstName());
-        user.setLastName(request.lastName());
-        user.setEmail(request.email());
+        applyRequest(user, request);
         return toResponse(userRepository.save(user));
     }
 
@@ -35,14 +35,20 @@ public class UserService {
 
     public UserResponse update(Long id, UserRequest request) {
         User user = getUserOrThrow(id);
-        user.setFirstName(request.firstName());
-        user.setLastName(request.lastName());
-        user.setEmail(request.email());
+        applyRequest(user, request);
         return toResponse(userRepository.save(user));
     }
 
     public void delete(Long id) {
         userRepository.delete(getUserOrThrow(id));
+    }
+
+    private void applyRequest(User user, UserRequest request) {
+        user.setFirstName(request.firstName());
+        user.setLastName(request.lastName());
+        user.setEmail(request.email());
+        user.setUsername(request.username());
+        user.setPassword(passwordEncoder.encode(request.password()));
     }
 
     private User getUserOrThrow(Long id) {
@@ -52,6 +58,6 @@ public class UserService {
 
     private UserResponse toResponse(User user) {
         return new UserResponse(user.getId(), user.getFirstName(),
-                user.getLastName(), user.getEmail());
+                user.getLastName(), user.getEmail(), user.getUsername());
     }
 }
