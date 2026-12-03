@@ -1,0 +1,25 @@
+info:
+  name: Malformed JSON
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/workouts"
+  body:
+    type: json
+    data: |-
+      {
+        "type": "Course",
+        "date": "2026-13-45",
+        "durationMinutes": 30,
+        "userId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
