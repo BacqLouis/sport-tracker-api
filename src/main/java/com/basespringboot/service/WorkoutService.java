@@ -7,11 +7,9 @@ import com.basespringboot.entity.Workout;
 import com.basespringboot.repository.UserRepository;
 import com.basespringboot.repository.WorkoutRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
+import com.basespringboot.exception.ResourceNotFoundException;
 import java.util.List;
 
 @Service
@@ -69,14 +67,12 @@ public class WorkoutService {
 
     private Workout getWorkoutOrThrow(Long id) {
         return workoutRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Workout " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Workout " + id + " not found"));
     }
 
     private User getUserOrThrow(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User " + id + " not found"));
     }
 
     private WorkoutResponse toResponse(Workout workout) {

@@ -4,11 +4,9 @@ import com.basespringboot.dto.UserRequest;
 import com.basespringboot.dto.UserResponse;
 import com.basespringboot.entity.User;
 import com.basespringboot.repository.UserRepository;
+import com.basespringboot.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
 
 @Service
@@ -49,8 +47,7 @@ public class UserService {
 
     private User getUserOrThrow(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User " + id + " not found"));
     }
 
     private UserResponse toResponse(User user) {
