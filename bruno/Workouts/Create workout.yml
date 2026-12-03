@@ -6,6 +6,9 @@ info:
 http:
   method: POST
   url: "{{baseUrl}}/api/workouts"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   body:
     type: json
     data: |-

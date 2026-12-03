@@ -6,13 +6,18 @@ info:
 http:
   method: PUT
   url: "{{baseUrl}}/api/users/1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   body:
     type: json
     data: |-
       {
-        "firstName": "Isaac2",
-        "lastName": "Pille",
-        "email": "isaac@test.fr"
+        "firstName": "Louis2",
+        "lastName": "Bacquet",
+        "email": "louis@test.fr",
+        "username": "louis",
+        "password": "password123"
       }
   auth: inherit
 

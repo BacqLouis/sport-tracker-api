@@ -6,6 +6,9 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/api/users"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   auth: inherit
 
 settings:

@@ -6,6 +6,9 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/api/workouts?userId=1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   params:
     - name: userId
       value: "1"
