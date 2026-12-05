@@ -3,7 +3,7 @@
 API REST développée avec **Spring Boot** dans le cadre du module **R3.03 – Agilité / API sous framework Spring** (BUT Informatique, ULCO).
 
 Elle permet de gérer des **utilisateurs** et leurs **séances de sport** (type, date, durée).
-
+![Documentation Swagger de l'API](docs/swagger.png)
 ## Équipe
 
 | Membre | GitHub | Issues réalisées |
